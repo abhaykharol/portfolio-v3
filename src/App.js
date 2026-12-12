@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 
 import Loader from "./components/Loader";
 import Hero from "./components/Hero";
@@ -17,28 +17,28 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <>
-      <AnimatePresence mode="wait">
-        {loading && (
-          <Loader finishLoading={() => setLoading(false)} />
-        )}
-      </AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <>
+        <AnimatePresence mode="wait">
+          {loading && <Loader finishLoading={() => setLoading(false)} />}
+        </AnimatePresence>
 
-      {!loading && (
-        <>
-          <Navbar />
-          <main>
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Experience />
-            <Contact />
-            <Footer />
-          </main>
-        </>
-      )}
-    </>
+        {!loading && (
+          <>
+            <Navbar />
+            <main>
+              <Hero />
+              <About />
+              <Skills />
+              <Projects />
+              <Experience />
+              <Contact />
+              <Footer />
+            </main>
+          </>
+        )}
+      </>
+    </MotionConfig>
   );
 }
 

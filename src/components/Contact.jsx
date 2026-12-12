@@ -8,12 +8,13 @@ import {
 } from "react-icons/fi";
 
 const Contact = () => {
+    const email = "abhaykharol@gmail.com";
     const contactLinks = [
         {
             icon: <FiMail />,
             label: "Email",
             value: "Let's talk",
-            href: "mailto:abhaykharol@gmail.com",
+            href: `mailto:${email}`,
         },
         {
             icon: <FiGithub />,
@@ -97,7 +98,7 @@ const Contact = () => {
 
                             {/* CTA */}
                             <motion.a
-                                href="mailto:your-email@example.com"
+                                href={`mailto:${email}`}
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
                                 className="group mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-purple px-7 py-3.5 font-semibold text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,255,255,0.25)]"

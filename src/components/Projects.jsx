@@ -21,8 +21,8 @@ const Projects = () => {
                 "Swiper",
             ],
             accent: "cyan",
-            github: "https://github.com/",
-            live: "https://example.com/",
+            github: null,
+            live: null,
         },
         {
             number: "02",
@@ -37,8 +37,8 @@ const Projects = () => {
                 "React Icons",
             ],
             accent: "purple",
-            github: "https://github.com/",
-            live: "https://example.com/",
+            github: null,
+            live: null,
         },
         {
             number: "03",
@@ -53,8 +53,8 @@ const Projects = () => {
                 "CSS",
             ],
             accent: "cyan",
-            github: "https://github.com/",
-            live: "https://example.com/",
+            github: null,
+            live: null,
         },
         {
             number: "04",
@@ -69,8 +69,8 @@ const Projects = () => {
                 "LocalStorage",
             ],
             accent: "purple",
-            github: "https://github.com/",
-            live: "https://example.com/",
+            github: null,
+            live: null,
         },
         {
             number: "05",
@@ -84,8 +84,8 @@ const Projects = () => {
                 "CSS",
             ],
             accent: "cyan",
-            github: "https://github.com/",
-            live: "https://example.com/",
+            github: null,
+            live: null,
         },
         {
             number: "06",
@@ -99,8 +99,8 @@ const Projects = () => {
                 "CSS",
             ],
             accent: "purple",
-            github: "https://github.com/",
-            live: "https://example.com/",
+            github: null,
+            live: null,
         },
     ];
 
@@ -225,27 +225,33 @@ const Projects = () => {
                                 </div>
 
                                 {/* Actions */}
-                                <div className="flex items-center gap-3 lg:flex-col lg:items-stretch">
-                                    <a
-                                        href={project.live}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="group/button inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-gray-300 transition-all duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/5 hover:text-cyan-300"
-                                    >
-                                        Live Demo
-                                        <FiExternalLink className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5" />
-                                    </a>
+                                {(project.live || project.github) && (
+                                    <div className="flex items-center gap-3 lg:flex-col lg:items-stretch">
+                                        {project.live && (
+                                            <a
+                                                href={project.live}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="group/button inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-gray-300 transition-all duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/5 hover:text-cyan-300"
+                                            >
+                                                Live Demo
+                                                <FiExternalLink className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5" />
+                                            </a>
+                                        )}
 
-                                    <a
-                                        href={project.github}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="group/button inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-gray-300 transition-all duration-300 hover:border-purple-400/30 hover:bg-purple-400/5 hover:text-purple-300"
-                                    >
-                                        GitHub
-                                        <FiGithub className="transition-transform duration-300 group-hover/button:scale-110" />
-                                    </a>
-                                </div>
+                                        {project.github && (
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="group/button inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-gray-300 transition-all duration-300 hover:border-purple-400/30 hover:bg-purple-400/5 hover:text-purple-300"
+                                            >
+                                                GitHub
+                                                <FiGithub className="transition-transform duration-300 group-hover/button:scale-110" />
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
                             </div>
 
                             {/* Bottom Accent Line */}
@@ -278,7 +284,7 @@ const Projects = () => {
                     </div>
 
                     <a
-                        href="https://github.com/"
+                        href="https://github.com/abhaykharol"
                         target="_blank"
                         rel="noreferrer"
                         className="group inline-flex items-center gap-3 text-sm font-medium text-gray-400 transition-colors hover:text-cyan-300"
